@@ -21,6 +21,14 @@
 | `frontend/src/SignalPlot.tsx` | Action / State SVG 曲线 |
 | `frontend/src/style.css` | 工作台样式及响应式布局 |
 | `tests/` / `frontend/tests/` | 后端数据契约与启动器集成测试、前端逻辑测试 |
+| `docs/images/` | README 等文档引用的界面截图 |
+
+## 文件维护
+
+- 仓库保留源码、测试、依赖清单、前端锁文件和文档资源。文档截图统一放在 `docs/images/`；临时调试截图无需提交。
+- `frontend/dist/` 由 `npm run build` 生成，克隆仓库后需先构建再启动。原生选择器可执行文件由 `backend/folder_picker.py` 按需编译，`Info.plist` 与 Objective-C 源码随仓库保留。
+- `__pycache__/`、`.pytest_cache/`、`.ruff_cache/` 和 `*.tsbuildinfo` 是可再生缓存；清理后会在运行或检查时重新生成。
+- `.local/` 包含用户草稿、备份与下载模型，按用户数据保留，不作为缓存清理。`.venv/` 和 `frontend/node_modules/` 为本地依赖环境。
 
 ## 数据契约
 

@@ -2,11 +2,22 @@
 
 本地运行的 LeRobot v3 视频查看与通用子任务标注工具。使用 FastAPI、React 和 TypeScript，支持逐帧定位、单层子任务标注、离线中文翻译，以及完整数据集副本导出。读写格式采用 [LeRobot 子任务接口](https://huggingface.co/docs/lerobot/main/dataset_subtask)：`meta/subtasks.parquet` 词表与逐帧 `subtask_index`。
 
-![单层子任务工作台（测试数据）](screenshots/sharingai-lerobot-subtasks.png)
+![单层子任务工作台（测试数据）](docs/images/workbench.png)
 
 ## 快速启动
 
-需要 Python 3.10+。macOS 可双击 `启动.command`，或在项目目录执行：
+需要 Python 3.10+、Node.js 22.12+。macOS 的原生文件夹选择器还需要 Xcode Command Line Tools，首次使用时自动编译。
+
+首次克隆后，在项目目录安装前端依赖并构建：
+
+```bash
+cd frontend
+npm ci
+npm run build
+cd ..
+```
+
+然后在 macOS 双击 `启动.command`，或在项目目录执行：
 
 ```bash
 ./start.sh
@@ -20,17 +31,9 @@
 
 关闭网页前请等待保存成功。网页通过 WebSocket 持续连接保活，不依赖后台标签页的 JavaScript 定时器；浏览器异常退出或连接中断时，检测断线可能额外需要约 40 秒。使用 `--no-browser` 启动后，会等待首次打开网页，再启用关闭检测。直接运行 Uvicorn 的开发模式默认不自动停止。
 
-当前目录包含可直接运行的 `frontend/dist`。从源码复制或克隆项目时，如果缺少该目录，先构建前端，需要 Node.js 22.12+（前端测试使用 Node 内置 TypeScript 支持）：
+`frontend/dist/` 是本地构建产物，不随仓库提交；修改前端源码后重新运行 `npm run build`。前端测试使用 Node 内置 TypeScript 支持。
 
-```bash
-cd frontend
-npm ci
-npm run build
-cd ..
-./start.sh
-```
-
-后端仅监听 `127.0.0.1`。原生文件夹选择器支持 macOS；其他系统可使用界面目录列表或粘贴路径。macOS 如需重新编译选择器，需要安装 Xcode Command Line Tools。
+后端仅监听 `127.0.0.1`。原生文件夹选择器支持 macOS；其他系统可使用界面目录列表或粘贴路径。
 
 ## 使用流程
 
@@ -142,6 +145,27 @@ print(sample["subtask"])
 翻译通过 CTranslate2 和 SentencePiece 在 CPU 本地运行，不需要付费 API。首次在界面下载模型需要联网。`backend/translation_glossary.json` 可配置常用句和术语；命中常用句时界面明确显示“本地常用句库”。模型翻译可能不准确，请核对后采用。模型许可和归属信息见下载模型附带的 README。
 
 ## 开发与检查
+
+仓库结构：
+
+```text
+SharingAI/
+├── backend/             # FastAPI 后端与标注、导出逻辑
+├── frontend/
+│   ├── src/             # React / TypeScript 界面
+│   ├── public/          # 前端静态资源
+│   └── tests/           # 前端逻辑测试
+├── native/              # macOS 目录选择器源码与应用元数据
+├── tests/               # 后端与启动器测试
+├── docs/
+│   ├── architecture.md  # 模块职责与数据契约
+│   └── images/          # 文档截图
+├── launch.py            # 启停管理
+├── start.sh / stop.sh   # 命令行入口
+└── 启动.command         # macOS Finder 入口
+```
+
+`.local/` 保存草稿数据库、备份、离线模型和运行记录，不纳入版本控制。`.venv/`、`frontend/node_modules/`、`frontend/dist/` 和原生可执行文件均在本地生成。依赖清单及 `frontend/package-lock.json` 随源码提交。
 
 ```bash
 # 安装开发依赖（先运行一次 start.sh 创建虚拟环境）
