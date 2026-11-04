@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+websockets>=13,<16
+pyarrow>=18,<25
+av>=14,<18
+numpy>=1.26,<3
+Pillow>=10,<13
+ctranslate2>=4.5,<5
+sentencepiece>=0.2,<0.3
+pandas>=2.2,<3

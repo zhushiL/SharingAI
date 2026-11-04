@@ -1,0 +1,29 @@
+{
+  "terms": {
+    "培养皿": "Petri dish"
+  },
+  "phrases": {
+    "打开培养皿盖子": "Open the Petri dish lid",
+    "打开培养皿的盖子": "Open the Petri dish lid",
+    "夹起一片黄瓜": "Pick up a cucumber slice",
+    "夹取一片黄瓜": "Pick up a cucumber slice",
+    "将黄瓜片放入培养皿": "Place the cucumber slice into the Petri dish",
+    "把黄瓜片放入培养皿": "Place the cucumber slice into the Petri dish",
+    "合上培养皿盖子": "Close the Petri dish lid",
+    "关闭培养皿盖子": "Close the Petri dish lid",
+    "张开夹爪": "Open the gripper",
+    "闭合夹爪": "Close the gripper",
+    "夹起红色积木": "Pick up the red block",
+    "抓取红色积木": "Pick up the red block",
+    "将红色积木放进红色盒子": "Place the red block in the red box",
+    "将红色积木放入红色盒子": "Place the red block in the red box",
+    "夹起蓝色积木": "Pick up the blue block",
+    "抓取蓝色积木": "Pick up the blue block",
+    "将蓝色积木放进蓝色盒子": "Place the blue block in the blue box",
+    "将蓝色积木放入蓝色盒子": "Place the blue block in the blue box",
+    "夹起黄色积木": "Pick up the yellow block",
+    "抓取黄色积木": "Pick up the yellow block",
+    "将黄色积木放进黄色盒子": "Place the yellow block in the yellow box",
+    "将黄色积木放入黄色盒子": "Place the yellow block in the yellow box"
+  }
+}

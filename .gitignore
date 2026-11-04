@@ -1,0 +1,48 @@
+# Local workspace data, downloaded models, and runtime state
+/.local/
+
+# Local environment settings and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Python environments, bytecode, and tool caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+
+# Frontend dependencies and generated output
+node_modules/
+/frontend/dist/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Generated native executable (built from FolderPicker.m)
+/native/FolderPicker.app/Contents/MacOS/FolderPicker
+
+# Logs and temporary runtime files
+*.log
+*.pid
+*.pid.lock
+*.tmp
+*.swp
+*.swo
+
+# OS and local editor files
+.DS_Store
+._*
+Thumbs.db
+.idea/
+.vscode/
