@@ -289,7 +289,7 @@ function App() {
         setLabelLibrary([]);
       }
       localStorage.setItem('sharingai.subtasks.lastRoot', d.root);
-      setCamera(d.defaultCamera);
+      setCamera(tripleCameras(d.cameras) ? TRIPLE_VIEW : d.defaultCamera);
       setExportPath(d.root + '-annotated');
       setFolderPath(d.root);
       setModal(null);
